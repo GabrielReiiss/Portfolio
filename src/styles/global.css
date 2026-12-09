@@ -32,15 +32,11 @@
   --success: #22C55E;
   --font-body: Inter, system-ui, sans-serif;
   --font-display: 'Space Grotesk', Inter, sans-serif;
-  /* Largura máxima do conteúdo e margem lateral (cresce com a tela) */
   --container: 1600px;
   --gutter: clamp(24px, 5vw, 80px);
-  --header-h: 68px;
+  --header-h: 74px;
 }
 
-/* =====================================================================
-   BASE
-   ===================================================================== */
 *,
 *::before,
 *::after {
@@ -86,7 +82,6 @@ img { max-width: 100%; display: block; }
   padding-right: var(--gutter);
 }
 
-/* Recebe o foco do "Pular para o conteúdo" sem mostrar contorno */
 main:focus { outline: none; }
 
 .skip-link {
@@ -102,9 +97,6 @@ main:focus { outline: none; }
 }
 .skip-link:focus { top: 12px; }
 
-/* =====================================================================
-   CABEÇALHO
-   ===================================================================== */
 .site-header {
   position: sticky;
   top: 0;
@@ -135,10 +127,15 @@ main:focus { outline: none; }
 
 .nav-right {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 24px;
+  gap: 24px;
   font-size: 15px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 .nav-link {
@@ -147,6 +144,37 @@ main:focus { outline: none; }
   padding: 10px 0;
 }
 .nav-link:hover { color: var(--text); opacity: 1; }
+
+.icon-btn.menu-btn { display: none; }
+
+@media (max-width: 960px) {
+  .icon-btn.menu-btn { display: flex; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4px var(--gutter) 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .nav-links.is-open { display: flex; }
+
+  .nav-links .nav-link {
+    padding: 14px 0;
+    font-size: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links .nav-link:last-child { border-bottom: 0; }
+}
 
 .controls {
   display: flex;
@@ -190,9 +218,6 @@ main:focus { outline: none; }
   cursor: pointer;
 }
 
-/* =====================================================================
-   BOTÕES E LINKS
-   ===================================================================== */
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -232,11 +257,15 @@ main:focus { outline: none; }
   font-weight: 500;
 }
 
+@media (max-width: 640px) {
+  .btn-link {
+    flex-basis: 100%;
+    padding-left: 0;
+  }
+}
+
 .link { color: var(--link); }
 
-/* =====================================================================
-   HERO
-   ===================================================================== */
 .hero {
   padding-top: clamp(64px, 10vw, 140px);
   padding-bottom: clamp(56px, 8vw, 112px);
@@ -249,7 +278,7 @@ main:focus { outline: none; }
 
 .status {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   font-size: 14px;
   color: var(--muted);
@@ -261,6 +290,8 @@ main:focus { outline: none; }
   border-radius: 50%;
   background: var(--success);
   flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: calc((1.6em - 8px) / 2);
 }
 
 .hero-title {
@@ -284,9 +315,6 @@ main:focus { outline: none; }
   color: var(--muted);
 }
 
-/* =====================================================================
-   SEÇÕES
-   ===================================================================== */
 .section {
   padding-top: 72px;
   padding-bottom: 72px;
@@ -328,9 +356,6 @@ main:focus { outline: none; }
 
 .section-head .link { font-size: 15px; }
 
-/* =====================================================================
-   PROJETOS
-   ===================================================================== */
 .projects {
   display: flex;
   flex-direction: column;
@@ -346,8 +371,6 @@ main:focus { outline: none; }
 
 .project--reverse { flex-direction: row-reverse; }
 
-/* Quadro 16:9: a imagem/GIF aparece inteira (contain), sem cortes.
-   Imagens mais largas (banners) ficam centralizadas com faixas de fundo. */
 .project-media {
   flex: 1 1 420px;
   min-width: 0;
@@ -387,6 +410,26 @@ main:focus { outline: none; }
   gap: 16px;
 }
 
+.project-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--link) 35%, transparent);
+  background: color-mix(in srgb, var(--link) 10%, transparent);
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .project-num {
   font-family: var(--font-display);
   font-size: 15px;
@@ -408,7 +451,6 @@ main:focus { outline: none; }
   color: var(--body);
 }
 
-/* Observação de destaque (ex.: prêmio do Ajunta) */
 .project-highlight {
   margin: 0;
   display: flex;
@@ -438,45 +480,39 @@ main:focus { outline: none; }
   color: var(--muted);
 }
 
-/* =====================================================================
-   SOBRE
-   ===================================================================== */
 .about {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 40px 64px;
-}
-
-.about-side {
-  flex: 1 1 260px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px clamp(40px, 6vw, 96px);
 }
 
 .avatar {
-  width: 160px;
-  height: 160px;
+  width: clamp(220px, 22vw, 320px);
+  aspect-ratio: 1;
+  height: auto;
   border-radius: 50%;
+  border: 1px solid var(--border-strong);
   background: var(--surface-2);
   object-fit: cover;
 }
 
 .about-text {
-  flex: 2 1 420px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   font-size: 18px;
   color: var(--body);
-  max-width: 680px;
+  max-width: 760px;
+}
+
+@media (max-width: 760px) {
+  .about { grid-template-columns: 1fr; }
+  .avatar { justify-self: center; }
 }
 
 .about-text p { margin: 0; }
 
-/* =====================================================================
-   HABILIDADES
-   ===================================================================== */
 .skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -500,9 +536,6 @@ main:focus { outline: none; }
   color: var(--muted);
 }
 
-/* =====================================================================
-   FORMAÇÃO
-   ===================================================================== */
 .timeline {
   list-style: none;
   margin: 0;
@@ -525,7 +558,10 @@ main:focus { outline: none; }
   font-size: 15px;
 }
 
-.timeline-body { flex: 1 1 300px; }
+.timeline-body {
+  flex: 1 1 300px;
+  max-width: 760px;
+}
 
 .timeline-body h3 {
   margin: 0;
@@ -538,9 +574,6 @@ main:focus { outline: none; }
   color: var(--body);
 }
 
-/* =====================================================================
-   CONTATO E RODAPÉ
-   ===================================================================== */
 .contact {
   padding-top: 88px;
   padding-bottom: 96px;

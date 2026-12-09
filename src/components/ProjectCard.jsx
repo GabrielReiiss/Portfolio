@@ -27,7 +27,10 @@ export default function ProjectCard({ project, index, t, lang }) {
       </div>
 
       <div className="project-body">
-        <span className="project-num">{number}</span>
+        <div className="project-kicker">
+          <span className="project-num">{number}</span>
+          {text.tag && <span className="project-tag">{text.tag}</span>}
+        </div>
         <h3 className="project-title">{text.name}</h3>
         <p className="project-desc">{text.desc}</p>
 

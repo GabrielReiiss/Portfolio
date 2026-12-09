@@ -1,5 +1,5 @@
 import { profile } from '../data/content'
-import { MailIcon } from './Icons'
+import { MailIcon, LinkedInIcon, GitHubIcon } from './Icons'
 
 export default function Contact({ t }) {
   const external = { target: '_blank', rel: 'noopener noreferrer' }
@@ -14,8 +14,14 @@ export default function Contact({ t }) {
           <MailIcon />
           {profile.email}
         </a>
-        <a href={profile.linkedin} className="btn btn-outline btn-sm" {...external}>LinkedIn</a>
-        <a href={profile.github} className="btn btn-outline btn-sm" {...external}>GitHub</a>
+        <a href={profile.linkedin} className="btn btn-outline btn-sm" {...external}>
+          <LinkedInIcon />
+          LinkedIn
+        </a>
+        <a href={profile.github} className="btn btn-outline btn-sm" {...external}>
+          <GitHubIcon />
+          GitHub
+        </a>
         {profile.whatsapp && (
           <a href={profile.whatsapp} className="btn btn-outline btn-sm" {...external}>WhatsApp</a>
         )}

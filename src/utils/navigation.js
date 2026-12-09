@@ -1,4 +1,4 @@
-export const SECTIONS = ['inicio', 'projetos', 'sobre', 'habilidades', 'formacao', 'contato']
+export const SECTIONS = ['inicio', 'projetos', 'experiencia', 'sobre', 'habilidades', 'formacao', 'contato']
 
 function detectBase() {
   const path = window.location.pathname
